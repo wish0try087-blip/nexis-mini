@@ -16,13 +16,16 @@
   if(!/^[a-z0-9-]+$/.test(host||'')||!sig)throw Error()
   const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
   const key=await crypto.subtle.importKey('spki',bytes('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVe/s72NK1jn0+lCHV2kYvOZSoxkXpT9EVSl8LAvULhtQPNLuJJXTI3xu0JvciX0QJB6jtIDrLPn7dWc7rq8zFQ=='),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
-  const url='https://'+host+'.trycloudflare.com'
-  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(sig.replaceAll('-','+').replaceAll('_','/')),new TextEncoder().encode(url)))throw Error()
+  const url='https://'+host+(q.get('route')==='lhr'?'.app.lhr.life':'.trycloudflare.com')
+  const digest=q.get('digest')
+  if(!/^[a-f0-9]{64}$/.test(digest||''))throw Error()
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(sig.replaceAll('-','+').replaceAll('_','/')),new TextEncoder().encode(url+"/"+digest)))throw Error()
   status.textContent='Подключаюсь к Некси…'
   const offline=()=>status.textContent='Сервер недоступен. Проверь подключение и открой приложение заново из меню бота.'
   window.nexisOrigin=url
   const css=document.createElement('link'),app=document.createElement('script')
   css.rel='stylesheet';css.href=url+'/style.css';css.onerror=offline
+  app.crossOrigin='anonymous';app.integrity='sha256-'+btoa(String.fromCharCode(...digest.match(/../g).map(x=>parseInt(x,16))))
   app.src=url+'/app.js';app.onerror=offline
   css.onload=()=>document.body.append(app)
   document.head.append(css)
