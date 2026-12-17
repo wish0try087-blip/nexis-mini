@@ -9,26 +9,40 @@
 <input type="file" id="upload" accept="image/jpeg,image/png,image/webp" hidden>
 <script>
 (async()=>{
- const q=new URLSearchParams(location.search), host=q.get('host'), sig=q.get('sig')
  if(!new URLSearchParams(location.hash.slice(1)).get('tgWebAppData'))return
  const status=document.querySelector('#launch p')
- try{
+ status.textContent='Подключаюсь к Некси…'
+ const retry=document.querySelector('#launch a')
+ retry.href='./'
+ retry.textContent='Обновить'
+ retry.onclick=e=>{e.preventDefault();location.reload()}
+ const decode=async({host,sig,digest})=>{
   if(!/^[a-z0-9-]+$/.test(host||'')||!sig)throw Error()
   const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
   const key=await crypto.subtle.importKey('spki',bytes('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVe/s72NK1jn0+lCHV2kYvOZSoxkXpT9EVSl8LAvULhtQPNLuJJXTI3xu0JvciX0QJB6jtIDrLPn7dWc7rq8zFQ=='),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
-  const url='https://'+host+(q.get('route')==='lhr'?'.app.lhr.life':'.trycloudflare.com')
-  const digest=q.get('digest')
+  const url='https://'+host+'.app.lhr.life'
   if(!/^[a-f0-9]{64}$/.test(digest||''))throw Error()
   if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(sig.replaceAll('-','+').replaceAll('_','/')),new TextEncoder().encode(url+"/"+digest)))throw Error()
-  status.textContent='Подключаюсь к Некси…'
-  const offline=()=>status.textContent='Сервер недоступен. Проверь подключение и открой приложение заново из меню бота.'
-  window.nexisOrigin=url
+  return url
+ }
+ const latest=async()=>{
+  const load=async path=>{
+   const r=await fetch(path+'?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'})
+   if(!r.ok)throw Error()
+   return decode(await r.json())
+  }
+  try{return await load('https://raw.githubusercontent.com/wish0try087-blip/nexis-mini/main/route.json')}
+  catch{return load('./route.json')}
+ }
+ window.refreshNexis=async()=>window.nexisOrigin=await latest()
+ const offline=()=>status.textContent='Не удалось подключиться. Обнови приложение через минуту.'
+ try{
+  await window.refreshNexis()
   const css=document.createElement('link'),app=document.createElement('script')
-  css.rel='stylesheet';css.href=url+'/style.css';css.onerror=offline
-  app.crossOrigin='anonymous';app.integrity='sha256-'+btoa(String.fromCharCode(...digest.match(/../g).map(x=>parseInt(x,16))))
-  app.src=url+'/app.js';app.onerror=offline
-  css.onload=()=>document.body.append(app)
+  css.rel='stylesheet';css.href='./style.css';css.onerror=offline
+  app.src='./app.js?v=3';app.onerror=offline
   document.head.append(css)
- }catch{status.textContent='Проверь ссылку. Открой приложение из меню бота.'}
+  document.body.append(app)
+ }catch{offline()}
 })()
 </script></body></html>
