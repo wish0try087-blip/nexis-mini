@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Nexis AI</title>
+<style>body{background:#121112;color:#fff;font:16px system-ui}#launch{margin:28vh auto 0;text-align:center;padding:24px;max-width:380px}#launch b{font-size:30px}#launch p{color:#d8d1cc;line-height:1.55}#launch a{display:inline-block;background:#ff862b;color:#171211;padding:14px 22px;text-decoration:none;border-radius:20px;font-weight:650}</style></head>
+<body><main><header></header><section id="view"><div id="launch"><b>✦ Nexis AI</b><p>Открой чат с Некси и нажми кнопку «Nexis AI» внизу чата.</p><a href="https://t.me/Nexis_agent">Перейти в Telegram</a></div></section></main>
+<nav></nav><dialog></dialog><div role="status" id="toast"></div>
+<input type="file" id="upload" accept="image/jpeg,image/png,image/webp" hidden>
+<script>
+(async()=>{
+ const q=new URLSearchParams(location.search), host=q.get('host'), sig=q.get('sig')
+ if(!new URLSearchParams(location.hash.slice(1)).get('tgWebAppData'))return
+ const status=document.querySelector('#launch p')
+ try{
+  if(!/^[a-z0-9-]+$/.test(host||'')||!sig)throw Error()
+  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+  const key=await crypto.subtle.importKey('spki',bytes('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVe/s72NK1jn0+lCHV2kYvOZSoxkXpT9EVSl8LAvULhtQPNLuJJXTI3xu0JvciX0QJB6jtIDrLPn7dWc7rq8zFQ=='),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
+  const url='https://'+host+'.trycloudflare.com'
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(sig.replaceAll('-','+').replaceAll('_','/')),new TextEncoder().encode(url)))throw Error()
+  status.textContent='Подключаюсь к Некси…'
+  const offline=()=>status.textContent='Сервер недоступен. Проверь подключение и открой приложение заново из меню бота.'
+  window.nexisOrigin=url
+  const css=document.createElement('link'),app=document.createElement('script')
+  css.rel='stylesheet';css.href=url+'/style.css';css.onerror=offline
+  app.src=url+'/app.js';app.onerror=offline
+  css.onload=()=>document.body.append(app)
+  document.head.append(css)
+ }catch{status.textContent='Проверь ссылку. Открой приложение из меню бота.'}
+})()
+</script></body></html>
