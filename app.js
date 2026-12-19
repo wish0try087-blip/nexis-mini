@@ -39,30 +39,28 @@ gift:'M4 10V22H20V10M2 6H22V10H2ZM12 6V22M12 6C1 7 5 -5 12 6C19 -5 23 7 12 6',
 play:'M7 4L20 12L7 20Z',close:'M5 5L19 19M5 19L19 5'}
 const icon=k=>`<svg viewBox="0 0 24 24" fill="${k=='play'?'white':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const btn=(a,t,c='',id='')=>`<button class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`
-const headers={'X-Nexis':'1','X-Telegram':new URLSearchParams(location.hash.slice(1)).get('tgWebAppData')||''}
-let routeChecked=Date.now()
+const headers={}
+const sample={"p": {"name": "Некси", "lang": "ru", "nickname": "", "color": "#ff842c", "accent": "#ff842c", "shape": "square", "gear": "Наушники", "tone": "Адаптивный", "owned": ["Наушники", "Без аксессуаров", "Очки"], "streak": 0, "day": "", "pos": [0, 0], "tiers": {"minimax-m3": "Free", "glm-5-3-flash": "Free", "gpt-6-luna": "Free", "deepseek-v4-flash": "Free", "deepseek-v4-flash-vision": "Free", "deepseek-v4-1-flash": "Free", "claude-haiku-5-5": "Pro", "gpt-6-astra": "Pro", "claude-sonnet-5-5": "Pro", "qwen-3-8-max": "Pro", "kimi-k3": "Pro", "gpt-6-sol": "Pro", "gpt-6-2-astra": "Pro", "gpt-6-1-sol": "Pro", "glm-5-4": "Pro", "kimi-k3-1-pro": "Pro", "grok-4-20-multi-agent": "Pro", "gpt-6-3-astra": "Pro", "qwen-4-max": "Pro", "gpt-6-1-terra": "Pro", "grok-4-7": "Pro", "gpt-6-2-sol": "Pro", "claude-fable-5-2": "Pro", "qwen-3-7-plus": "Pro", "minimax-m4": "Pro", "claude-opus-5-5": "Pro", "qwen-3-7-max": "Pro"}, "intro": true}, "defaultName": "друг", "pro": false, "trial": {"available": false, "used": false, "until": 0.0, "cost": 300, "hours": 24}, "daily": 20, "proDaily": 100, "weekendDaily": 125, "proLimits": {"chat": 1000, "image": 25, "video": 60}, "balance": 55, "renewal": 1797714000.0, "usage": {"chat": [0, 200], "image": [0, 10], "video": [0, 15]}, "families": {"openai": "GPT", "claude": "Claude", "qwen": "Qwen", "deepseek": "DeepSeek", "glm": "GLM", "kimi": "Kimi", "grok": "Grok", "minimax": "MiniMax"}, "gift": false, "shop": {"Шарф": 10, "Шляпа": 10, "Крылья": 25, "Нимб": 25, "Корона": 50, "Мантия": 50}, "tones": ["Адаптивный", "Дружелюбный", "Краткий", "Подробный"], "shapes": ["square", "circle", "star", "diamond", "triangle", "hexagon", "heart"], "chosen": "deepseek-v4-flash", "adminModel": null, "history": [], "gallery": [], "galleryNext": null, "skills": [{"id": "ask", "icon": "💬", "title": "Задать вопрос"}, {"id": "morning", "icon": "☀️", "title": "План на утро"}, {"id": "boost", "icon": "🌱", "title": "Мотивация дня"}, {"id": "content", "icon": "📝", "title": "Контент-план"}, {"id": "trends", "icon": "📈", "title": "Разбор трендов"}, {"id": "code", "icon": "💻", "title": "Разбор кода"}, {"id": "rewrite", "icon": "✍️", "title": "Редактор текста"}], "topics": [{"id": "habit", "icon": "🎯", "title": "Выработать привычку"}, {"id": "remind", "icon": "⏰", "title": "Напомнить о важном"}, {"id": "study", "icon": "📚", "title": "Разобраться с учёбой"}, {"id": "budget", "icon": "💰", "title": "Спланировать расходы"}, {"id": "media", "icon": "🎨", "title": "Создать или изменить фото"}, {"id": "plan", "icon": "🗓", "title": "Разложить планы по шагам"}, {"id": "talk", "icon": "❤️", "title": "Поговорить о личном"}], "models": [{"id": "gpt-6-luna", "title": "GPT-6 Luna", "locked": false, "family": "openai", "tier": "Free", "desc": "Поболтать, спросить совет или набросать идеи.", "cost": 0, "vision": true}, {"id": "gpt-6-1-terra", "title": "GPT-6.1 Terra", "locked": true, "family": "openai", "tier": "Pro", "desc": "Составить план, письмо или понятную инструкцию.", "cost": 0, "vision": true}, {"id": "gpt-6-2-sol", "title": "GPT-6.2 Sol", "locked": true, "family": "openai", "tier": "Pro", "desc": "Подготовить рабочее решение с примерами и тестами.", "cost": 0, "vision": true}, {"id": "gpt-6-2-astra", "title": "GPT-6.2 Astra", "locked": true, "family": "openai", "tier": "Pro", "desc": "Сравнить варианты архитектуры и оценить компромиссы.", "cost": 0, "vision": true}, {"id": "gpt-6-sol", "title": "GPT-6 Sol", "locked": true, "family": "openai", "tier": "Pro", "desc": "Разобраться в теме, написать текст или функцию.", "cost": 0, "vision": true}, {"id": "gpt-6-3-astra", "title": "GPT-6.3 Astra", "locked": true, "family": "openai", "tier": "Pro", "desc": "Спланировать большой рефакторинг или найти причину сложного сбоя.", "cost": 0, "vision": true}, {"id": "gpt-6-1-sol", "title": "GPT-6.1 Sol", "locked": true, "family": "openai", "tier": "Pro", "desc": "Спроектировать функцию и разобрать ошибки в коде.", "cost": 0, "vision": true}, {"id": "gpt-6-astra", "title": "GPT-6 Astra", "locked": true, "family": "openai", "tier": "Pro", "desc": "Разобрать сложную задачу с несколькими условиями.", "cost": 0, "vision": true}, {"id": "claude-haiku-5-5", "title": "Claude Haiku 5.5", "locked": true, "family": "claude", "tier": "Pro", "desc": "Сократить письмо, выделить главное или задать быстрый вопрос.", "cost": 0, "vision": true}, {"id": "claude-sonnet-5-5", "title": "Claude Sonnet 5.5", "locked": true, "family": "claude", "tier": "Pro", "desc": "Отредактировать статью или доработать программу.", "cost": 0, "vision": true}, {"id": "claude-opus-5-5", "title": "Claude Opus 5.5", "locked": true, "family": "claude", "tier": "Pro", "desc": "Разобрать длинный документ и проверить аргументы.", "cost": 0, "vision": true}, {"id": "claude-fable-5-2", "title": "Claude Fable 5.2", "locked": true, "family": "claude", "tier": "Pro", "desc": "Проработать сюжет, персонажей и живые диалоги.", "cost": 0, "vision": true}, {"id": "qwen-3-7-max", "title": "Qwen 3.7 Max", "locked": true, "family": "qwen", "tier": "Pro", "desc": "Перевести текст и подобрать естественные формулировки.", "cost": 0, "vision": false}, {"id": "qwen-4-max", "title": "Qwen4 Max", "locked": true, "family": "qwen", "tier": "Pro", "desc": "Сопоставить документы, разобрать фото и собрать выводы в таблицу.", "cost": 0, "vision": true}, {"id": "qwen-3-8-max", "title": "Qwen 3.8 Max", "locked": true, "family": "qwen", "tier": "Pro", "desc": "Сравнить длинные тексты и выделить важные различия.", "cost": 0, "vision": false}, {"id": "qwen-3-7-plus", "title": "Qwen 3.7 Plus", "locked": true, "family": "qwen", "tier": "Pro", "desc": "Подготовить черновик письма или короткую сводку.", "cost": 0, "vision": false}, {"id": "deepseek-v4-flash", "title": "DeepSeek V4 Flash", "locked": false, "family": "deepseek", "tier": "Free", "desc": "Разобрать пример, формулу или небольшой фрагмент кода.", "cost": 0, "vision": false}, {"id": "deepseek-v4-1-flash", "title": "DeepSeek V4.1 Flash", "locked": false, "family": "deepseek", "tier": "Free", "desc": "Разобрать текстовую задачу и проверить ход рассуждений.", "cost": 0, "vision": false}, {"id": "deepseek-v4-flash-vision", "title": "DeepSeek V4 Flash Vision", "locked": false, "family": "deepseek", "tier": "Free", "desc": "Разобрать скриншот, схему или фото с вопросом.", "cost": 0, "vision": true}, {"id": "glm-5-3-flash", "title": "GLM 5.3 Flash", "locked": false, "family": "glm", "tier": "Free", "desc": "Получить короткий ответ или объяснение термина.", "cost": 0, "vision": true}, {"id": "glm-5-4", "title": "GLM 5.4", "locked": true, "family": "glm", "tier": "Pro", "desc": "Разложить сложную задачу на шаги и проверить логику.", "cost": 0, "vision": false}, {"id": "kimi-k3", "title": "Kimi K3", "locked": true, "family": "kimi", "tier": "Pro", "desc": "Собрать конспект из разрозненных заметок.", "cost": 0, "vision": true}, {"id": "kimi-k3-1-pro", "title": "Kimi K3.1 Pro", "locked": true, "family": "kimi", "tier": "Pro", "desc": "Свести несколько источников в подробный отчёт.", "cost": 0, "vision": false}, {"id": "grok-4-7", "title": "Grok 4.7", "locked": true, "family": "grok", "tier": "Pro", "desc": "Придумать необычные идеи и альтернативные точки зрения.", "cost": 0, "vision": true}, {"id": "grok-4-20-multi-agent", "title": "Grok 4.20 Multi-Agent", "locked": true, "family": "grok", "tier": "Pro", "desc": "Рассмотреть спорный вопрос с разных сторон.", "cost": 0, "vision": true}, {"id": "minimax-m3", "title": "MiniMax M3", "locked": false, "family": "minimax", "tier": "Free", "desc": "Придумать сюжет, написать пост или продолжить рассказ.", "cost": 0, "vision": true}, {"id": "minimax-m4", "title": "MiniMax M4", "locked": true, "family": "minimax", "tier": "Pro", "desc": "Собрать план проекта, разобрать задачу или подготовить пример кода.", "cost": 0, "vision": false}], "archives": [], "imageRules": {"words": [15, 40], "parts": [3, 6], "editWords": [9, 26], "editParts": [2, 4]}, "lockedImages": [{"title": "GPT Image 2", "rates": [3, 4, 5]}, {"title": "Nano Banana 2", "rates": [4, 5, 6]}, {"title": "Seedream 5.0 Pro", "rates": [4, 5, 6]}, {"title": "Grok Imagine Image 2.0", "rates": [2, 3, 4]}, {"title": "Grok Imagine Quality", "rates": [3, 4, 5]}, {"title": "Craft v1", "rates": [4, 5, 6]}, {"title": "Nano Banana 3", "rates": [3, 4, 5]}], "images": [{"id": "flux-klein", "title": "FLUX.2 Klein 4B", "rates": [1, 1, 2], "desc": "быстрая генерация", "cost": 1}, {"id": "grok-imagine", "title": "Grok Imagine", "rates": [1, 2, 3], "desc": "быстрая генерация изображений", "cost": 1}, {"id": "gpt-image-2-5", "title": "GPT Image 2.5", "rates": [2, 3, 4], "desc": "точное следование описанию", "cost": 2}, {"id": "gpt-image-2-6", "title": "GPT Image 2.6", "rates": [2, 3, 4], "desc": "детальная генерация 1024×1024", "cost": 2}, {"id": "z-image-turbo", "title": "Z-Image Turbo", "rates": [1, 1, 2], "desc": "Быстрый набросок идеи", "cost": 1}, {"id": "muse-image", "title": "Muse Image", "rates": [1, 2, 3], "desc": "Иллюстрации и стилизация", "cost": 1}, {"id": "seedream-4-5", "title": "Seedream 4.5", "rates": [2, 2, 3], "desc": "Портреты и предметные сцены", "cost": 2}, {"id": "seedream-4-7", "title": "Seedream 4.7", "rates": [2, 3, 4], "desc": "Сцены с несколькими объектами", "cost": 2}, {"id": "seedream-5-lite", "title": "Seedream 5 Lite", "rates": [1, 2, 3], "desc": "Эскизы и композиция", "cost": 1}, {"id": "gpt-image-2-5-fast", "title": "GPT Image 2.5 Fast", "rates": [1, 2, 3], "desc": "Черновые варианты по описанию", "cost": 1}], "videos": [], "videoAvailable": false}
 async function requestNexis(path,options){
- const run=()=>fetch((window.nexisOrigin||'')+path,{...options,redirect:'error',credentials:'omit'})
- if(window.refreshNexis&&Date.now()-routeChecked>60000){
-  await window.refreshNexis()
-  routeChecked=Date.now()
- }
- try{
-  const r=await run()
-  if(r.status<500||!window.refreshNexis||options.method==='POST')return r
- }catch(err){
-  if(!window.refreshNexis||options.method==='POST'||options.signal?.aborted)throw err
- }
- await window.refreshNexis()
- routeChecked=Date.now()
- return run()
+ const a=JSON.parse(options.body||'{}')
+ const fail=()=>new Response(JSON.stringify({error:'Демоверсия. Запросы к ИИ и платежи пока отключены.'}),{status:403})
+ if(path!='/api')return fail()
+ if(a.action==='prefs'){
+  for(const k of Object.keys(a))if(Object.hasOwn(sample.p,k)&&k!=='tiers')sample.p[k]=a[k]
+ }else if(a.action==='model')sample.chosen=a.id
+ else if(a.action==='generator')sample.p.lastImage=a.id
+ else if(a.action)return fail()
+ return new Response(JSON.stringify(sample))
 }
 const studioOptions={image:{},video:{}}
 const drafts={image:'',video:''}
 let s,page='home',mode='image',studioText='',photo='',busy=false,timer,urls=[],notice=''
 async function api(data){
  const r=await requestNexis('/api',{headers,method:data?'POST':'GET',body:data?JSON.stringify(data):undefined})
- if(r.status==403)throw Error(t('Открой приложение заново через своего бота','Reopen the app from your bot'))
+ if(r.status===403){
+  const reason=await r.json().catch(()=>({}))
+  throw Error(reason.error||t('Открой приложение заново через своего бота','Reopen the app from your bot'))
+ }
  const result=await r.json()
  if(!r.ok)throw Error(result.error)
  s=result
@@ -741,15 +739,15 @@ function showPro(){
  const {cost,used,until,hours}=s.trial
  const remaining=Math.max(0,cost-s.balance)
  const date=new Date(until*1000).toLocaleString(en()?'en-GB':'ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
- const canTry=!s.pro&&!used&&!remaining
- const status=s.pro?t('Активен до ','Active until ')+date+' '+t('МСК','MSK'):used?t('Уже получен в этом месяце','Used this month'):remaining?t('Осталось накопить ','Still needed ')+remaining+' ✦':t('Можно активировать','Ready to activate')
+ const canTry=s.trial.available!==false&&!s.pro&&!used&&!remaining
+ const status=s.trial.available===false&&!s.pro?t('Обмен пока закрыт','Exchange unavailable'):s.pro?t('Активен до ','Active until ')+date+' '+t('МСК','MSK'):used?t('Уже получен в этом месяце','Used this month'):remaining?t('Осталось накопить ','Still needed ')+remaining+' ✦':t('Можно активировать','Ready to activate')
  const {chat,image,video}=s.proLimits
  const rows=[
   ['chat',t('Сообщения в день','Daily messages'),String(chat).replace('1000','1 000')],
   ['gallery',t('Фото и правки в день','Images and edits per day'),image],
   ['play',t('Генерация видео','Video generation'),t('Скоро','Soon')],
   ['bolt',t('Будни / выходные','Weekdays / weekends'),s.proDaily+' / '+s.weekendDaily+' ✦'],
-  ['gift',t('Скидка на модели Plus','Plus model discount'),t('от 50%','50% or more')]
+  ['star',t('Доступ ко всем моделям','All chat models'),String(s.models.length)]
  ]
  dialog('Nexis Pro',`<div class="plansBody">
   <div class="planTop">
@@ -1057,14 +1055,18 @@ async function act(data,next=page,msg=''){
   if(creating){photo='';studioText=drafts[mode]='';positions.gallery=0;scrollTo(0,0)}
   page=next
   if(msg)toast(msg)
- }catch(e){toast(e.message)}
+ }catch(e){
+  if(creating && e instanceof TypeError){
+   toast(t('Связь прервалась. Проверь галерею перед новой попыткой.','Connection lost. Check Gallery before trying again.'))
+  }else toast(e.message)
+ }
  finally{
   busy=false;render();enterPage(previous)
   if(creating&&done)comment($('[data-file]'),['joy','Получилось! Откроем?','Ура! Новая работа в галерее!'],true)
  }
 }
 function rankedModels(list){
- const tier={Pro:3,Plus:2,Free:1}
+ const tier={Pro:2,Free:1}
  // Pro has no per-message spark charge. Feature the flagship variants first.
  const featured=['gpt-6-3-astra','claude-opus-5-5','claude-fable-5-2','gpt-6-2-astra','gpt-6-astra','grok-4-20-multi-agent','gpt-6-2-sol']
  const rank=m=>m.tier==='Pro'&&featured.includes(m.id)?featured.indexOf(m.id):featured.length
@@ -1149,6 +1151,14 @@ document.addEventListener('click',async e=>{
   b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')
   filterResults($('#searchModels'))
   modal.scrollTop=0
+  return
+ }
+ if(a==='deleteMedia'){
+  const file=s.gallery[Number(id)]?.[0]
+  if(file && confirm(t('Удалить работу и её описание навсегда?','Delete this work and its prompt permanently?'))){
+   closeModal()
+   await act({action:'deleteMedia',id:file,confirm:true},'gallery')
+  }
   return
  }
  if(a==='reuse'){
@@ -1242,7 +1252,7 @@ document.addEventListener('click',async e=>{
   const [file,text]=s.gallery[id],url=document.querySelectorAll('[data-file]')[id].src
   if(!url)return toast(t('Файл загружается','Loading file'))
   const isVideo=file.endsWith('mp4')
-  dialog(t('Галерея','Gallery'),`${isVideo?'<video controls src="'+url+'"></video>':'<img alt="Nexis" src="'+url+'">'}<p>${esc(text)}</p><a download="${file}" href="${url}">${t('Скачать','Download')}</a>${btn('reuse',t('Взять описание в студию','Use prompt in studio'),'full reuse',id)}`)
+  dialog(t('Галерея','Gallery'),`${isVideo?'<video controls src="'+url+'"></video>':'<img alt="Nexis" src="'+url+'">'}<p>${esc(text)}</p><a download="${file}" href="${url}">${t('Скачать','Download')}</a>${btn('reuse',t('Взять описание в студию','Use prompt in studio'),'full reuse',id)}${btn('deleteMedia',t('Удалить работу','Delete work'),'full',id)}`)
   return
  }
  if(a==='upload'){
@@ -1285,7 +1295,10 @@ document.addEventListener('click',async e=>{
   if(!studioText.trim())return toast(t('Добавь описание','Add a description'))
   cost(false)
   const d={action:mode,expectedCost:studioOptions[mode].cost,prompt:studioText,id:$('#generator').value}
-  if(mode==='image')d.photo=photo
+  if(mode==='image'){
+   d.photo=photo
+   d.requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  }
   else {d.duration=$('#duration').value;d.resolution=$('#resolution').value}
   if(confirm($('[data-a=generate]').textContent+t('? Некси улучшит промпт. Расход — 1 сообщение и 1 фото. Используется баланс AnyModel.','? Nexi will refine your prompt. Uses 1 message, 1 image and AnyModel credit.')))act(d,'gallery')
   return

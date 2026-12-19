@@ -258,7 +258,7 @@ dialog.intro{border:0;padding:0;width:100%;max-width:510px;max-height:100dvh;hei
 .badge,.sparks{font:600 12px/1.5 Onest,sans-serif;font-style:normal;display:inline-block;padding:1px 6px;border-radius:9px;vertical-align:1px}
 .badge{color:#7fe6bd;background:#184437}
 .badge.Pro{background:#443568;color:#e5d7ff}
-.badge.Plus{background:#573520;color:#ffbf7f}
+
 .sparks{color:#ffcb78}
 nav button{font-size:clamp(11px,3vw,13px)}
 .explore{color:var(--a)}

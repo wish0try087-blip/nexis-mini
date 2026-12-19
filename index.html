@@ -1,48 +1,9 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<title>Nexis AI</title>
-<style>body{background:#121112;color:#fff;font:16px system-ui}#launch{margin:28vh auto 0;text-align:center;padding:24px;max-width:380px}#launch b{font-size:30px}#launch p{color:#d8d1cc;line-height:1.55}#launch a{display:inline-block;background:#ff862b;color:#171211;padding:14px 22px;text-decoration:none;border-radius:20px;font-weight:650}</style></head>
-<body><main><header></header><section id="view"><div id="launch"><b>✦ Nexis AI</b><p>Открой чат с Некси и нажми кнопку «Nexis AI» внизу чата.</p><a href="https://t.me/Nexis_agent">Перейти в Telegram</a></div></section></main>
+<title>Nexis AI</title><link rel="stylesheet" href="style.css?v=preview19">
+<script defer src="app.js?v=preview19"></script></head>
+<body><aside style="text-align:center;padding:9px 6px;background:#31241e;color:#ffd2ae;font:13px system-ui">Демоверсия · Генерации и оплата отключены</aside><main><header></header>
+<section id="view">Загружаю Nexis…</section></main>
 <nav></nav><dialog></dialog><div role="status" id="toast"></div>
-<input type="file" id="upload" accept="image/jpeg,image/png,image/webp" hidden>
-<script>
-(async()=>{
- if(!new URLSearchParams(location.hash.slice(1)).get('tgWebAppData'))return
- const status=document.querySelector('#launch p')
- status.textContent='Подключаюсь к Некси…'
- const retry=document.querySelector('#launch a')
- retry.href='./'
- retry.textContent='Обновить'
- retry.onclick=e=>{e.preventDefault();location.reload()}
- const decode=async({host,sig,digest})=>{
-  if(!/^[a-z0-9-]+$/.test(host||'')||!sig)throw Error()
-  const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
-  const key=await crypto.subtle.importKey('spki',bytes('MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEVe/s72NK1jn0+lCHV2kYvOZSoxkXpT9EVSl8LAvULhtQPNLuJJXTI3xu0JvciX0QJB6jtIDrLPn7dWc7rq8zFQ=='),{name:'ECDSA',namedCurve:'P-256'},false,['verify'])
-  const url='https://'+host+'.app.lhr.life'
-  if(!/^[a-f0-9]{64}$/.test(digest||''))throw Error()
-  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,bytes(sig.replaceAll('-','+').replaceAll('_','/')),new TextEncoder().encode(url+"/"+digest)))throw Error()
-  return url
- }
- const latest=async()=>{
-  const load=async path=>{
-   const r=await fetch(path+'?t='+Date.now(),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'})
-   if(!r.ok)throw Error()
-   return decode(await r.json())
-  }
-  try{return await load('https://raw.githubusercontent.com/wish0try087-blip/nexis-mini/main/route.json')}
-  catch{return load('./route.json')}
- }
- window.refreshNexis=async()=>window.nexisOrigin=await latest()
- const offline=()=>status.textContent='Не удалось подключиться. Обнови приложение через минуту.'
- try{
-  await window.refreshNexis()
-  const css=document.createElement('link'),app=document.createElement('script')
-  css.rel='stylesheet';css.href='./style.css';css.onerror=offline
-  app.src='./app.js?v=3';app.onerror=offline
-  document.head.append(css)
-  document.body.append(app)
- }catch{offline()}
-})()
-</script></body></html>
+<input type="file" id="upload" accept="image/jpeg,image/png,image/webp" hidden></body></html>
